@@ -1,6 +1,26 @@
-# soc-ioc-triage-automator
+# SOC IOC Triage Automator
 
-Ferramenta de triagem inicial de Indicadores de Comprometimento (IoCs) — IP, domínio, URL ou e-mail — para analistas de SOC. Valida e classifica o IoC, desarma (defang) para uso seguro em relatórios, expande links encurtados, consulta WHOIS e reputação no VirusTotal do domínio (inclusive o domínio de remetente quando o IoC é um e-mail), e arquiva as evidências em `reports/` (TXT + JSON).
+O **SOC IOC Triage Automator** é uma ferramenta em Python para otimização do **MTTR (Mean Time to Resolve)** na triagem inicial e enriquecimento de Indicadores de Comprometimento (IoCs) — IP, domínio, URL ou e-mail — dentro de um Centro de Operações de Segurança (SOC).
+
+A ferramenta automatiza o processo de análise de reputação, consulta de infraestrutura externa, cálculo de risco e preservação de evidências.
+
+## 🚀 Fluxo de Execução da Ferramenta
+
+O fluxo visual abaixo demonstra a sequência automatizada que ocorre a cada análise:
+
+```text
+  [Entrada do Analista] (URL, Domínio, IP ou E-mail)
+           ↓
+  [IOC Extraction & Validation] ➔ Isola e classifica o tipo de artefato
+           ↓
+  [WHOIS Infrastructure Query] ➔ Calcula a idade do domínio em dias
+           ↓
+  [VirusTotal Threat Intel] ➔ Coleta o Detection Ratio & Confidence
+           ↓
+  [Risk Score & MITRE Mapping] ➔ Aplica a lógica SOC e associa táticas potenciais
+           ↓
+  [Report & JSON Generation] ➔ Armazena as evidências de forma estruturada
+```
 
 A lógica de triagem vive em [`ioc_core.py`](ioc_core.py) e é reaproveitada por duas interfaces:
 
